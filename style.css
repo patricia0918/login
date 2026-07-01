@@ -1,0 +1,175 @@
+/* style.css  —  visual compartilhado pelas telas de login, cadastro e painel
+   As cores ficam em "variáveis" (:root) para facilitar a personalização.
+   =========================================================================== */
+
+:root {
+  /* Cores - Paleta Pôr do Sol / Pink Core Harmônico */
+  --cor-tinta:          #42001a;   /* Vinho profundo para contraste excelente */
+  --cor-suave:          #8c586f;   /* Rosa queimado médio para subtítulos */
+  --cor-primaria:       #ff758f;   /* Rosa Pôr do Sol quente (mais harmônico que o rosa choque puro) */
+  --cor-primaria-forte: #ff4d6d;   /* Rosa intenso para hovers */
+  --cor-borda:          rgba(255, 255, 255, 0.25); /* Reflexo sutil nas bordas do vidro */
+  --cor-card:           rgba(255, 245, 247, 0.22); /* Vidro translúcido levemente aquecido */
+  
+  /* Cores de Alerta Suavizadas para o Vidro */
+  --cor-erro:           #e63946;   
+  --cor-erro-bg:        rgba(253, 236, 236, 0.85);
+  --cor-ok:             #107f3f;   
+  --cor-ok-bg:          rgba(233, 247, 238, 0.85);
+
+  /* Medidas */
+  --raio:   16px; /* Bordas ligeiramente mais suaves combinam com estética moderna */
+  --sombra: 0 12px 40px rgba(66, 0, 26, 0.12); 
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  color: var(--cor-tinta);
+  
+  /* IMAGEM DE FUNDO: Filtro de degradê suave sobre a paisagem */
+  background: linear-gradient(rgba(66, 0, 26, 0.1), rgba(66, 0, 26, 0.3)), 
+              url('https://images.unsplash.com/photo-1509114397022-ed747cca3f65?q=80&w=1600&auto=format&fit=crop') no-repeat center center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+/* Cartão central com Glassmorphism Refinado */
+.cartao {
+  width: 100%;
+  max-width: 400px;
+  background: var(--cor-card);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  padding: 40px 32px;
+  
+  /* Desfoque do fundo */
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* Marca / logo simples no topo */
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.marca .ponto {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--cor-primaria);
+}
+.marca span { font-weight: 600; letter-spacing: .2px; }
+
+h1 {
+  font-family: "Sora", system-ui, sans-serif;
+  font-size: 1.5rem;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+.subtitulo {
+  color: var(--cor-suave);
+  font-size: .92rem;
+  margin-bottom: 24px;
+}
+
+/* Campos do formulário */
+.campo { margin-bottom: 18px; }
+.campo label {
+  display: block;
+  font-size: .85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--cor-tinta);
+}
+.campo input {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: .95rem;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.45); /* Mais opaco para garantir excelente leitura do texto digitado */
+  color: var(--cor-tinta);
+  transition: border-color .2s, box-shadow .2s;
+}
+.campo input::placeholder {
+  color: rgba(66, 0, 26, 0.5);
+}
+.campo input:focus {
+  outline: none;
+  border-color: var(--cor-primaria);
+  background: rgba(255, 255, 255, 0.7); /* Clareia levemente ao focar */
+  box-shadow: 0 0 0 3px rgba(255, 117, 143, 0.25);
+}
+
+/* Botão principal */
+.botao {
+  width: 100%;
+  padding: 13px 16px;
+  font-size: .98rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--cor-primaria);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: background .2s, transform 0.1s;
+}
+.botao:hover { 
+  background: var(--cor-primaria-forte); 
+}
+.botao:active {
+  transform: scale(0.98); /* Pequeno feedback de clique */
+}
+.botao:disabled { opacity: .5; cursor: not-allowed; }
+
+/* Link no rodapé do cartão */
+.rodape-link {
+  margin-top: 24px;
+  text-align: center;
+  font-size: .9rem;
+  color: var(--cor-suave);
+}
+.rodape-link a {
+  color: var(--cor-primaria-forte);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.rodape-link a:hover { text-decoration: underline; }
+
+/* Caixa de mensagem (erro ou sucesso) */
+.mensagem {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: .88rem;
+  font-weight: 500;
+  display: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+.mensagem.erro    { display: block; background: var(--cor-erro-bg); color: var(--cor-erro); border: 1px solid rgba(230, 57, 70, 0.2); }
+.mensagem.sucesso { display: block; background: var(--cor-ok-bg);   color: var(--cor-ok); border: 1px solid rgba(16, 127, 63, 0.2); }
+
+/* Caixa de informação do painel (área logada) */
+.painel-info {
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid var(--cor-borda);
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 20px;
+  font-size: .92rem;
+  color: var(--cor-suave);
+  word-break: break-all;
+}
+.painel-info strong { color: var(--cor-tinta); }
